@@ -1,0 +1,16 @@
+{
+  "name": "夜游指南",
+  "short_name": "夜游指南",
+  "description": "AI 驱动的夜间出行推荐工具",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "256x256",
+      "type": "image/x-icon"
+    }
+  ]
+}

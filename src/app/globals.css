@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* 与 prototype/src/index.css 对齐 + Tailwind v4 @theme */
+
+@theme {
+  --color-background: hsl(230 25% 7%);
+  --color-foreground: hsl(210 40% 93%);
+  --color-card: hsl(230 20% 12%);
+  --color-card-foreground: hsl(210 40% 93%);
+  --color-muted: hsl(230 15% 18%);
+  --color-muted-foreground: hsl(220 10% 55%);
+  --color-primary: hsl(190 100% 50%);
+  --color-primary-foreground: hsl(230 25% 7%);
+  --color-secondary: hsl(300 80% 55%);
+  --color-secondary-foreground: hsl(210 40% 98%);
+  --color-accent: hsl(270 80% 60%);
+  --color-border: hsl(230 15% 20%);
+  --color-input: hsl(230 15% 20%);
+  --color-ring: hsl(190 100% 50%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+  --color-neon-cyan: hsl(190 100% 50%);
+  --color-neon-magenta: hsl(300 80% 55%);
+  --color-neon-purple: hsl(270 80% 60%);
+  --color-neon-pink: hsl(330 85% 60%);
+  --color-neon-yellow: hsl(50 100% 55%);
+  --color-glass: hsl(230 20% 12%);
+  --color-glass-border: hsl(230 15% 25%);
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --font-sans: var(--font-noto), "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-orbitron), "Orbitron", ui-sans-serif, sans-serif;
+  --shadow-neon-cyan: 0 0 20px hsl(190 100% 50% / 0.3), 0 0 40px hsl(190 100% 50% / 0.1);
+  --shadow-neon-magenta: 0 0 20px hsl(300 80% 55% / 0.3), 0 0 40px hsl(300 80% 55% / 0.1);
+  --shadow-neon-purple: 0 0 20px hsl(270 80% 60% / 0.3), 0 0 40px hsl(270 80% 60% / 0.1);
+  --animate-neon-pulse: neon-pulse 2s ease-in-out infinite;
+  --animate-float: float 3s ease-in-out infinite;
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@layer base {
+  /* 字体大小（与 profile 设置同步，由 data-font-scale 驱动根字号） */
+  html[data-font-scale="large"] {
+    font-size: 106.25%;
+  }
+
+  html[data-font-scale="extra"] {
+    font-size: 118.75%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply min-h-dvh bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 120% 70% at 50% -15%, hsl(270 80% 60% / 0.18), transparent 55%),
+      radial-gradient(ellipse 90% 50% at 100% 30%, hsl(190 100% 50% / 0.1), transparent 50%),
+      radial-gradient(ellipse 70% 45% at 0% 80%, hsl(300 80% 55% / 0.08), transparent 45%),
+      linear-gradient(180deg, hsl(230 25% 5%) 0%, hsl(230 25% 9%) 100%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-xl border border-glass-border/90 bg-glass/80 text-card-foreground backdrop-blur-xl;
+  }
+
+  .neon-glow-cyan {
+    box-shadow: var(--shadow-neon-cyan);
+  }
+
+  .neon-glow-magenta {
+    box-shadow: var(--shadow-neon-magenta);
+  }
+
+  .neon-glow-purple {
+    box-shadow: var(--shadow-neon-purple);
+  }
+
+  .neon-text-cyan {
+    @apply text-primary;
+    text-shadow:
+      0 0 10px hsl(190 100% 50% / 0.5),
+      0 0 20px hsl(190 100% 50% / 0.3);
+  }
+
+  .neon-text-magenta {
+    @apply text-secondary;
+    text-shadow:
+      0 0 10px hsl(300 80% 55% / 0.5),
+      0 0 20px hsl(300 80% 55% / 0.3);
+  }
+
+  .gradient-neon-bg {
+    background: linear-gradient(135deg, hsl(190 100% 50%), hsl(270 80% 60%));
+  }
+
+  .gradient-neon-text {
+    background: linear-gradient(135deg, hsl(190 100% 50%), hsl(270 80% 60%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tab-bar {
+    @apply fixed inset-x-0 bottom-0 z-50 border-t border-glass-border bg-glass/90 backdrop-blur-xl;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .page-container {
+    @apply min-h-screen pb-2;
+  }
+
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20 hover:shadow-[0_0_20px_hsl(190_100%_50%/0.3)] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-neon-magenta {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-secondary/30 bg-secondary/10 px-3 py-2 text-sm font-medium text-secondary transition-colors hover:bg-secondary/20 hover:shadow-[0_0_20px_hsl(300_80%_55%/0.3)] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-neon-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-br from-[hsl(190_100%_50%)] to-[hsl(270_80%_60%)] px-3 py-2 text-sm font-semibold text-primary-foreground shadow-[0_0_20px_hsl(190_100%_50%/0.3)] transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-50;
+  }
+}
+
+@layer utilities {
+  .animate-neon-pulse {
+    animation: neon-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
